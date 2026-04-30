@@ -1,0 +1,18 @@
+.adjustmentTable{
+    margin: 2%;
+}
+.adjustmentTable th{
+    background-color: rgb(232, 232, 248);
+    border: 1px solid rgb(231, 228, 228);
+}
+.redBackground {
+    background-color: rgb(231, 35, 35) !important;
+    display: inline-block;
+    color: white !important;
+    text-align: center !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+.noKeyboard input {
+    pointer-events: none;
+}

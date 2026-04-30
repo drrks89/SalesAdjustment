@@ -1,0 +1,267 @@
+<mvc:View
+    controllerName="com.salesadj.salesadjustments.controller.SalesAdjustment"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns="sap.m"
+    displayBlock="true"
+>
+    <Page
+        title="Sales Invoice for Selected Product"
+    >
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title text="Sales Adjustment" />
+                </contentLeft>
+                <contentRight>
+                    <HBox>
+                        <Label
+                            text="Company Code:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <Input
+                            id="companyCodeInput"
+                            liveChange="onCompanyCodeChange"
+                            width="50px"
+                            value="1000"
+                        />
+                        <ToolbarSpacer width="12px" />
+                        <Label
+                            text="From:"
+                            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                        />
+                        <DatePicker
+                            id="fromDatePicker"
+                            class="noKeyboard"
+                            width="120px"
+                            change="onDateChange"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd-MM-yyyy"
+                        />
+                        <ToolbarSpacer width="12px" />
+                        <Label
+                            text="To:"
+                            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                        />
+                        <DatePicker
+                            id="toDatePicker"
+                            class="noKeyboard"
+                            width="120px"
+                            change="onDateChange"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd-MM-yyyy"
+                        />
+                        <ToolbarSpacer width="12px" />
+                        <Button
+                            text="Go"
+                            type="Emphasized"
+                            press="onGoPress"
+                            class="sapUiTinyMarginBegin"
+                        />
+                        <ToolbarSpacer width="12px" />
+                        <Button
+                            text="Edit"
+                            type="Attention"
+                            press="onEditPress"
+                            class="sapUiTinyMarginBegin"
+                        />
+                        <ToolbarSpacer width="12px" />
+                        <Button
+                            text="Save"
+                            type="Accept"
+                            press="onSavePress"
+                            class="sapUiTinyMarginBegin"
+                        />
+
+                        <Button
+                            icon="sap-icon://excel-attachment"
+                            type="Success"
+                            press="onExportPress"
+                            class="sapUiTinyMarginBegin"
+                        />
+                    </HBox>
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <ScrollContainer
+            height="600px"
+            vertical="true"
+            horizontal="true"
+        >
+            <Table
+                id="salesAdjustmentTable"
+                class="adjustmentTable"
+                mode="MultiSelect"
+                growing="true"
+                growingThreshold="100"
+                sticky="ColumnHeaders"
+                selectionChange="onSelectionChange"
+                fixedLayout="true"
+                noDataText="Press Go button to see the data.."
+            >
+                <columns>
+                    <Column width="140px">
+                        <Text
+                            text="Invoice Number"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Invoice Item"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Plant"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Plant Name"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Division"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Division Name"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Region"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Region Name"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Order Date"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Invoice Date"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Invoice Month"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Invoice Year"
+                            wrapping="false"
+                            class="redBackground"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="FY"
+                            wrapping="false"
+                            class="redBackground"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Period"
+                            wrapping="false"
+                            class="redBackground"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="LR Date"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Material No"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Material Desc"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Batch Number"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Expiry Date"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Customer Number"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Customer Name"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Product Qty"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Product Value"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Product Tax Amount"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Receipt Date"
+                            wrapping="false"
+                        />
+                    </Column>
+                    <Column width="140px">
+                        <Text
+                            text="Payment Terms"
+                            wrapping="false"
+                        />
+                    </Column>
+                </columns>
+            </Table>
+        </ScrollContainer>
+    </Page>
+</mvc:View>
