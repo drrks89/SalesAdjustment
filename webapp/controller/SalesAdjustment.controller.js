@@ -292,7 +292,7 @@ sap.ui.define([
                 });
             });
 
-            // Disable edit for all selected rows (final safety)
+            // Disable edit for all selected rows 
             aSelectedItems.forEach(function (oItem) {
                 var oContext = oItem.getBindingContext();
                 oContext.getModel().setProperty(oContext.getPath() + "/isEditable", false);
